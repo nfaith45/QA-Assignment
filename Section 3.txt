@@ -1,0 +1,39 @@
+
+Testing login page with 
+Email field
+Password field
+Login button
+
+1. Functional test cases
+Verify that when a user access the login page, they are able to see email field, password field and login button
+Verify that the email field accepts a valid email address
+Verify that the password field is resposive and user is able to input their password
+Verify that on the password field the user is able to see an icon to show/hide the password
+Verify when the user refreshes the page, the email and password fields data are cleared
+
+
+2. Negative test cases
+Verify the user cannot login with invalid email address
+Verify the user cannot login when they input an invalid password
+Verify that the user cannot login when they click the login button and the username and password fileds are empty.
+
+
+3. Three possible bugs
+i). The email filed is not validated it accepts also invalid emails
+ii). The browser caches the user credentials 
+iii). When  a user provides invalid username or password, no error message is returned
+
+How to automate with cypress
+Assume the project is running to the frontend github repo and the all the setut is all done
+
+Feed the fixture folder with the correct environment that we are going the test from
+On the integration folder write the tests while referencing the fixture folder for the credentials and the url
+Run the tests to ensure that all the tests run as expected both the positive and the negative scenarios
+
+Good to have
+To ensure that I get an alert whenever the tests fails, i will create a nighly job for the tests to be
+running everyday at a given time and integrate with slack channels do that we are able to monitor the tests
+without triggering it manually on a daily basis. This will be running on the staging or acceptance environment.
+
+I will also create a smoke test for the same pointing to the production environment so that whenever there is a
+deployment to production, the tests are then triggered to avoid manual testing on production post deployment.

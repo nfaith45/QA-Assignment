@@ -1,0 +1,38 @@
+1. Bug Report
+
+Title: Login button is unresponsive 
+
+Steps to reproduce
+Access the webpage as a quality assurance specialist. //here i also give the url
+Input the correct username and password
+Click the login button
+
+Actual results
+When the user clicks on the login button, the button is unresponsive and the user gets no error message
+On the network page, there are no network requests being sent 
+//Give a snippet of the networks and also a video for more clarity
+
+Expected results
+The user should be able to login successfully and see the homepage once they enter a valid username and password.
+
+2. SIT Question
+How to approach identifyting the route cause for transaction mismatc
+I would firt login the bug on the bug tracking tool with clear discription and mention the same to the product owner
+
+I then proceed to replicate the bug starting from the staging environment. Once am able to reproduce the bug, through the product owner, i then assign the bug to the team for fixing and clearly indicate the severity and the priority of the bug on the bug tracking tool for example JIRA.
+
+I mention the bug on the teams slack channel or any other available communication channel for opennes.
+
+Once a developer owns the bug for fixing i would then make a follow up until the bug is successfully fixed, tested  and deployed to production.
+
+
+Specific checks to perform
+Replicate the bug on the staging environment
+Access the mobile app on the staging environment and trigger a transaction
+Verify the transaction is reflected on the core banking system
+Trigger the daily reconcilliation report manually or set a short time intervals so that the reconcilliation cronJob runs after every five minutes inorder to replicate it within the shortest time possible.
+while doing the transactions i will use both float and integgers just to be sure the cause of the mismatch.
+Check the reconcilliation report for any mismatches
+Check what translates to the mismatches. 
+
+

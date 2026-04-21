@@ -1,0 +1,74 @@
+{
+  "info": {
+    "_postman_id": "a09b9b46-4462-42e8-9990-739880f7f871",
+    "name": "QA Engineering practical assessment - Faith",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "2281462",
+    "_collection_link": "https://go.postman.co/collection/2281462-a09b9b46-4462-42e8-9990-739880f7f871?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Fetch user request",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "try {\r",
+              "    const response = await pm.sendRequest({\r",
+              "        url: \"https://https://randomuser.me/api/get\",\r",
+              "        method: \"GET\"\r",
+              "    });\r",
+              "\r",
+              "    console.log(response.json());\r",
+              "} catch (err) {\r",
+              "    console.error(err);\r",
+              "}\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Fetch users was successful', function() {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    \r",
+              "   \r",
+              "})\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://randomuser.me/api/",
+          "protocol": "https",
+          "host": [
+            "randomuser",
+            "me"
+          ],
+          "path": [
+            "api",
+            ""
+          ]
+        },
+        "description": "Positive test cases\n\n1. Verify when the user sends a GET request on [https://randomuser.me/api/](https://randomuser.me/api/) they are able to get a valid response with status 200 OK\n    \n2. Verify that the response of the endpoint returns the results as a json\n    \n3. Verify that the user only accesses the api with valid credentials/token for the request\n    \n4. Verify the results shows the total number of requests\n    \n5. Verify all the fields from the results have data that is the gender, title, first and last names\n    \n6. Verify the user is able to see the api version of the api everytime the tests runs.\n    \n\nNegative test cases\n\n1. Verify that the token expires after every 15 minutes (this depends with the organization rule).\n    \n2. Verify the user cannot get the results if using an invali token\n    \n3. Verify the user is not able to download the json file\n    \n\nEdge cases\n\n1. The user should not access the api outside the organization even if they are using valid credentials."
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+Section 2 // function to validate email format based on below rules
+/*
+Must contain @
+Must contain domain (eg.,.com)
+No spaces allowed
+should handle null/empty input
+*/
+
+Given a valid email address
+When a user logs in with a valid password
+Then the should access the login page
+
+Given an email address i.e 'example@email.com'
+When a user skips the @ sign on the email address 'example'
+Then should not be able to login
+And the system should return a valid reason
+
+Given an email address i.e 'example@email.com'
+When the user has a space on the email address ' example@email.com'
+Then the user should not be able to login
+And the system should return a valid reason
+
+Given a login page
+When the user leaves the username empty i.e username ''
+And the user input a valid password i.e Password1234
+Then the user should not be able to login
+
+Function to validate email format
